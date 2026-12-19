@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1290" viewBox="0 0 1500 1290" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#222">
+  <title>Warraq use case diagram</title>
+  <defs>
+    <marker id="dep" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L13 7 L1 13" fill="none" stroke="#555" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="1290" fill="#ffffff"/>
+
+  <!-- System boundary -->
+  <rect x="480" y="70" width="980" height="1160" rx="10" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="970" y="122" text-anchor="middle" font-weight="bold" font-size="24">Warraq</text>
+
+  <!-- Actors -->
+  <g stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <circle cx="200" cy="331" r="20"/>
+    <path d="M200 351 V401 M165 366 H235 M200 401 L175 441 M200 401 L225 441"/>
+    <circle cx="200" cy="871" r="20"/>
+    <path d="M200 891 V941 M165 906 H235 M200 941 L175 981 M200 941 L225 981"/>
+  </g>
+  <text x="200" y="477" text-anchor="middle" font-weight="bold">Guest</text>
+  <text x="200" y="1017" text-anchor="middle" font-weight="bold">Registered user</text>
+
+  <!-- Generalization: registered user inherits guest -->
+  <path d="M200 851 V502" stroke="#888" stroke-width="1.5"/>
+  <path d="M200 490 L190 508 H210 Z" fill="#ffffff" stroke="#888" stroke-width="1.5"/>
+  <text x="216" y="680" fill="#777" font-size="19">inherits</text>
+
+  <!-- Associations -->
+  <g stroke="#777" stroke-width="1.5">
+    <line x1="235" y1="366" x2="540" y2="170"/>
+    <line x1="235" y1="366" x2="540" y2="242"/>
+    <line x1="235" y1="366" x2="540" y2="314"/>
+    <line x1="235" y1="366" x2="540" y2="386"/>
+    <line x1="235" y1="366" x2="540" y2="458"/>
+    <line x1="235" y1="366" x2="540" y2="530"/>
+    <line x1="235" y1="366" x2="540" y2="602"/>
+    <line x1="235" y1="906" x2="540" y2="674"/>
+    <line x1="235" y1="906" x2="540" y2="746"/>
+    <line x1="235" y1="906" x2="540" y2="818"/>
+    <line x1="235" y1="906" x2="540" y2="890"/>
+    <line x1="235" y1="906" x2="540" y2="962"/>
+    <line x1="235" y1="906" x2="540" y2="1034"/>
+    <line x1="235" y1="906" x2="540" y2="1106"/>
+    <line x1="235" y1="906" x2="540" y2="1178"/>
+  </g>
+
+  <!-- Include / extend dependencies -->
+  <g stroke="#555" stroke-width="1.5" stroke-dasharray="8 6" fill="none" marker-end="url(#dep)">
+    <line x1="980" y1="170" x2="1080" y2="170"/>
+    <line x1="980" y1="170" x2="1080" y2="260"/>
+    <line x1="980" y1="746" x2="1080" y2="782"/>
+    <line x1="980" y1="818" x2="1080" y2="782"/>
+    <line x1="1080" y1="962" x2="980" y2="962"/>
+  </g>
+  <g font-size="16" fill="#555" text-anchor="middle">
+    <text x="1030" y="160">«include»</text>
+    <text x="1030" y="262">«include»</text>
+    <text x="1040" y="748">«include»</text>
+    <text x="1040" y="834">«include»</text>
+    <text x="1030" y="952">«extend»</text>
+  </g>
+
+  <!-- Use cases: the ones the actors start -->
+  <g stroke="#666" stroke-width="1.5" fill="#ffffff">
+    <ellipse cx="760" cy="170" rx="220" ry="32"/>
+    <ellipse cx="760" cy="242" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+    <ellipse cx="760" cy="314" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+    <ellipse cx="760" cy="386" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+    <ellipse cx="760" cy="458" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+    <ellipse cx="760" cy="530" rx="220" ry="32"/>
+    <ellipse cx="760" cy="602" rx="220" ry="32"/>
+    <ellipse cx="760" cy="674" rx="220" ry="32"/>
+    <ellipse cx="760" cy="746" rx="220" ry="32" fill="#dae8fc" stroke="#3b6fd1" stroke-width="2.5"/>
+    <ellipse cx="760" cy="818" rx="220" ry="32"/>
+    <ellipse cx="760" cy="890" rx="220" ry="32"/>
+    <ellipse cx="760" cy="962" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+    <ellipse cx="760" cy="1034" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+    <ellipse cx="760" cy="1106" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+    <ellipse cx="760" cy="1178" rx="220" ry="32" fill="#f0fbf8" stroke="#3aa58f"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="760" y="178">View all quotes (FR-01)</text>
+    <text x="760" y="250">Browse by chapter (FR-10)</text>
+    <text x="760" y="322">Pick one for me (FR-11)</text>
+    <text x="760" y="394">See top quotes this week (FR-14)</text>
+    <text x="760" y="466">Switch Day / Night (FR-18)</text>
+    <text x="760" y="538">Sign up (FR-02)</text>
+    <text x="760" y="610">Log in (FR-03)</text>
+    <text x="760" y="682">Log out (FR-04)</text>
+    <text x="760" y="754" font-weight="bold">Share a quote (FR-05)</text>
+    <text x="760" y="826">Edit own quote (FR-06)</text>
+    <text x="760" y="898">Delete own quote (FR-07)</text>
+    <text x="760" y="970">Mark "Inspired me" (FR-12)</text>
+    <text x="760" y="1042">Save to My collection (FR-15)</text>
+    <text x="760" y="1114">View My collection (FR-16)</text>
+    <text x="760" y="1186">View My quotes (FR-19)</text>
+  </g>
+
+  <!-- Use cases reached through include / extend -->
+  <g stroke="#3aa58f" stroke-width="1.5" fill="#f0fbf8">
+    <ellipse cx="1260" cy="170" rx="180" ry="32"/>
+    <ellipse cx="1260" cy="260" rx="180" ry="32"/>
+    <ellipse cx="1260" cy="782" rx="180" ry="32"/>
+    <ellipse cx="1260" cy="962" rx="180" ry="32"/>
+  </g>
+  <g text-anchor="middle" font-size="19">
+    <text x="1260" y="177">Turn the pages (FR-17)</text>
+    <text x="1260" y="267">See the mood (FR-09)</text>
+    <text x="1260" y="789">Choose a mood (FR-08)</text>
+    <text x="1260" y="969">See inspiration count (FR-13)</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="16" fill="#555">
+    <ellipse cx="520" cy="1262" rx="14" ry="8" fill="#dae8fc" stroke="#3b6fd1" stroke-width="1.5"/>
+    <text x="542" y="1267">core use case</text>
+    <ellipse cx="700" cy="1262" rx="14" ry="8" fill="#f0fbf8" stroke="#3aa58f" stroke-width="1.5"/>
+    <text x="722" y="1267">additional feature (FR-08 to FR-19)</text>
+    <line x1="1010" y1="1262" x2="1070" y2="1262" stroke="#555" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#dep)"/>
+    <text x="1082" y="1267">«include»: always · «extend»: optional</text>
+  </g>
+</svg>

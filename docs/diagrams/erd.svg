@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222">
+  <title>Warraq entity relationship diagram</title>
+  <defs>
+    <!-- exactly one: two bars -->
+    <marker id="one" markerWidth="24" markerHeight="24" refX="2" refY="12" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M10 3 V21 M16 3 V21" stroke="#333" stroke-width="1.6" fill="none"/>
+    </marker>
+    <!-- zero or many: circle + crow's foot -->
+    <marker id="many" markerWidth="28" markerHeight="24" refX="26" refY="12" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="6" cy="12" r="4" stroke="#333" stroke-width="1.6" fill="#fff"/>
+      <path d="M12 12 L26 3 M12 12 H26 M12 12 L26 21" stroke="#333" stroke-width="1.6" fill="none"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="860" fill="#ffffff"/>
+  <text x="60" y="30" font-size="21" font-weight="bold">Warraq — Entity Relationship Diagram</text>
+
+  <!-- Relationships: exactly one ||———o{ zero or many -->
+  <g stroke="#333" stroke-width="1.6" fill="none">
+    <line x1="380" y1="392" x2="900" y2="392" marker-start="url(#one)" marker-end="url(#many)"/>
+    <line x1="380" y1="300" x2="450" y2="170" marker-start="url(#one)" marker-end="url(#many)"/>
+    <line x1="900" y1="300" x2="830" y2="170" marker-start="url(#one)" marker-end="url(#many)"/>
+    <line x1="380" y1="490" x2="450" y2="640" marker-start="url(#one)" marker-end="url(#many)"/>
+    <line x1="900" y1="450" x2="830" y2="640" marker-start="url(#one)" marker-end="url(#many)"/>
+  </g>
+  <g font-size="16" font-style="italic" fill="#555">
+    <text x="640" y="382" text-anchor="middle">writes</text>
+    <text x="405" y="240" text-anchor="end">gives</text>
+    <text x="877" y="240">receives</text>
+    <text x="410" y="585" text-anchor="end">keeps</text>
+    <text x="864" y="585">is kept in</text>
+  </g>
+
+  <!-- users -->
+  <g transform="translate(60 260)">
+    <rect width="320" height="264" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+    <rect width="320" height="40" fill="#1F3864"/>
+    <text x="160" y="26" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="19">users</text>
+    <line x1="0" y1="68" x2="320" y2="68" stroke="#bbb"/>
+    <text x="12" y="60" font-weight="bold">PK  id</text><text x="308" y="60" text-anchor="end" fill="#666">bigint</text>
+    <text x="12" y="88">name</text><text x="308" y="88" text-anchor="end" fill="#666">varchar, not null</text>
+    <text x="12" y="116">email <tspan fill="#1F3864" font-size="13">UK</tspan></text><text x="308" y="116" text-anchor="end" fill="#666">varchar, unique</text>
+    <text x="12" y="144">email_verified_at</text><text x="308" y="144" text-anchor="end" fill="#666">datetime, null</text>
+    <text x="12" y="172">password</text><text x="308" y="172" text-anchor="end" fill="#666">varchar (hashed)</text>
+    <text x="12" y="200">remember_token</text><text x="308" y="200" text-anchor="end" fill="#666">varchar, null</text>
+    <text x="12" y="228">created_at</text><text x="308" y="228" text-anchor="end" fill="#666">datetime</text>
+    <text x="12" y="256">updated_at</text><text x="308" y="256" text-anchor="end" fill="#666">datetime</text>
+  </g>
+
+  <!-- quotes -->
+  <g transform="translate(900 270)">
+    <rect width="320" height="208" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+    <rect width="320" height="40" fill="#1F3864"/>
+    <text x="160" y="26" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="19">quotes</text>
+    <line x1="0" y1="68" x2="320" y2="68" stroke="#bbb"/>
+    <text x="12" y="60" font-weight="bold">PK  id</text><text x="308" y="60" text-anchor="end" fill="#666">bigint</text>
+    <text x="12" y="88">FK  user_id</text><text x="308" y="88" text-anchor="end" fill="#666">→ users.id</text>
+    <text x="12" y="116">content</text><text x="308" y="116" text-anchor="end" fill="#666">varchar, 3–155 chars</text>
+    <text x="12" y="144">mood</text><text x="308" y="144" text-anchor="end" fill="#666">varchar, one of 5 moods</text>
+    <text x="12" y="172">created_at</text><text x="308" y="172" text-anchor="end" fill="#666">datetime</text>
+    <text x="12" y="200">updated_at</text><text x="308" y="200" text-anchor="end" fill="#666">datetime</text>
+  </g>
+
+  <!-- inspirations (associative entity) -->
+  <g transform="translate(450 30)">
+    <rect width="380" height="236" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+    <rect width="380" height="40" fill="#1F3864"/>
+    <text x="190" y="26" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="19">inspirations <tspan font-weight="normal" font-size="13" fill="#9fe3d2">associative</tspan></text>
+    <line x1="0" y1="68" x2="380" y2="68" stroke="#bbb"/>
+    <text x="12" y="60" font-weight="bold">PK  id</text><text x="368" y="60" text-anchor="end" fill="#666">bigint</text>
+    <text x="12" y="88">FK  user_id</text><text x="368" y="88" text-anchor="end" fill="#666">→ users.id, on delete cascade</text>
+    <text x="12" y="116">FK  quote_id</text><text x="368" y="116" text-anchor="end" fill="#666">→ quotes.id, on delete cascade</text>
+    <text x="12" y="144">created_at</text><text x="368" y="144" text-anchor="end" fill="#666">datetime</text>
+    <text x="12" y="172">updated_at</text><text x="368" y="172" text-anchor="end" fill="#666">datetime</text>
+    <rect x="1" y="181" width="378" height="54" fill="#f3f6fb"/>
+    <text x="190" y="200" text-anchor="middle" font-style="italic" fill="#1F3864" font-size="15">UNIQUE (user_id, quote_id): one mark per user</text>
+    <text x="190" y="224" text-anchor="middle" font-style="italic" fill="#1F3864" font-size="15">"Top quotes this week" counts rows by created_at</text>
+  </g>
+
+  <!-- saved_quotes (associative entity) -->
+  <g transform="translate(450 530)">
+    <rect width="380" height="236" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+    <rect width="380" height="40" fill="#1F3864"/>
+    <text x="190" y="26" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="19">saved_quotes <tspan font-weight="normal" font-size="13" fill="#9fe3d2">associative</tspan></text>
+    <line x1="0" y1="68" x2="380" y2="68" stroke="#bbb"/>
+    <text x="12" y="60" font-weight="bold">PK  id</text><text x="368" y="60" text-anchor="end" fill="#666">bigint</text>
+    <text x="12" y="88">FK  user_id</text><text x="368" y="88" text-anchor="end" fill="#666">→ users.id, on delete cascade</text>
+    <text x="12" y="116">FK  quote_id</text><text x="368" y="116" text-anchor="end" fill="#666">→ quotes.id, on delete cascade</text>
+    <text x="12" y="144">created_at</text><text x="368" y="144" text-anchor="end" fill="#666">datetime</text>
+    <text x="12" y="172">updated_at</text><text x="368" y="172" text-anchor="end" fill="#666">datetime</text>
+    <rect x="1" y="181" width="378" height="54" fill="#f3f6fb"/>
+    <text x="190" y="200" text-anchor="middle" font-style="italic" fill="#1F3864" font-size="15">UNIQUE (user_id, quote_id): saved once per user</text>
+    <text x="190" y="224" text-anchor="middle" font-style="italic" fill="#1F3864" font-size="15">"My collection" is ordered by created_at, newest first</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#555">
+    <line x1="60" y1="800" x2="160" y2="800" stroke="#333" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+    <text x="172" y="805">one-to-many: exactly one (||) on the left, zero or many (o{) on the right</text>
+    <text x="760" y="805">PK primary key · FK foreign key · UK unique</text>
+    <text x="60" y="835">inspirations and saved_quotes are associative entities: each resolves a many-to-many relationship between users and quotes.</text>
+  </g>
+</svg>
