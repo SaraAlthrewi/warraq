@@ -5,8 +5,11 @@
 Warraq is a web application for collecting and sharing quotes, presented as a book: readers turn its pages, browse chapters by mood, save quotes to a private shelf, and publish their own. It was built as the final project of the **Qimma camp (Programming & Development track), Tuwaiq Club at Umm Al-Qura University**, October 2026, and was graded 100/100.
 
 <p align="center">
-  <img src="docs/screenshots/home-closed-day.png" alt="The closed book on the library desk (day theme)" width="49%">
-  <img src="docs/screenshots/home-open-night.png" alt="The open book with chapters and a quote page (night theme)" width="49%">
+  <img src="docs/screenshots/cover.png" alt="The closed book on the library desk" width="49%">
+  <img src="docs/screenshots/open-book.png" alt="The open book with its chapters and a quote page" width="49%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/my-collection.png" alt="My collection: the reader's private shelf of saved quotes" width="80%">
 </p>
 
 ## Features
